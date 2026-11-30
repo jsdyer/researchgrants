@@ -1,0 +1,92 @@
+{
+  "id": "researchgrants",
+  "name": "Research Grants",
+  "searchTitle": "Canadian NSERC research awards by institution and fiscal year",
+  "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
+  "creator": "Natural Sciences and Engineering Research Council of Canada",
+  "sources": [
+    [
+      "NSERC award and expenditure files",
+      "https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e"
+    ],
+    [
+      "NSERC awards database",
+      "https://nserc-crsng.canada.ca/en/awards-database"
+    ]
+  ],
+  "note": "The dollar amount is the expenditure recorded for that fiscal year in Canadian dollars. An application can have more than one expenditure, and its competition can predate the fiscal year. The geography is the institution’s location. This edition covers NSERC.",
+  "columns": [
+    "Project title",
+    "Province or other location",
+    "Fiscal year",
+    "Institution",
+    "Funding program",
+    "Research subject",
+    "Recipient",
+    "Fiscal expenditure (CAD)",
+    "Competition year",
+    "Application ID"
+  ],
+  "groupLabel": "Locations",
+  "facetIndex": 2,
+  "show": [
+    3,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "defaultGroup": "British Columbia",
+  "allowAll": false,
+  "pages": [
+    {
+      "slug": "ubc-research-funding",
+      "title": "NSERC research funding at the University of British Columbia",
+      "group": "British Columbia",
+      "q": "University British Columbia",
+      "facet": ""
+    },
+    {
+      "slug": "dalhousie-research-funding",
+      "title": "Dalhousie University NSERC research funding",
+      "group": "Nova Scotia",
+      "q": "Dalhousie",
+      "facet": ""
+    },
+    {
+      "slug": "waterloo-research-funding",
+      "title": "University of Waterloo NSERC research funding",
+      "group": "Ontario",
+      "q": "University Waterloo",
+      "facet": ""
+    }
+  ],
+  "related": [
+    [
+      "Research Ledger",
+      "https://coolcode.ca/researchledger/"
+    ],
+    [
+      "Grant Trail",
+      "https://coolcode.ca/granttrail/"
+    ]
+  ],
+  "fiscalYears": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "inputs": {
+    "awards": "https://www.nserc-crsng.gc.ca/opendata/NSERC_FY{year}_Expenditures.csv"
+  },
+  "sourceLine": "NSERC fiscal-year awards expenditure files on the Open Government Portal.",
+  "directoryTitle": "University research award and expenditure summaries",
+  "example": "ocean",
+  "cron": "41 9 4 * *",
+  "license": "https://open.canada.ca/en/open-government-licence-canada"
+}

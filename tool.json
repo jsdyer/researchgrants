@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "researchgrants",
+  "title": "Research Grants",
+  "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
+  "category": "disclosures",
+  "icon": "file-check-2",
+  "tags": [
+    "Canada",
+    "NSERC",
+    "university",
+    "research",
+    "funding",
+    "grants"
+  ],
+  "url": "/researchgrants/",
+  "source": "https://github.com/jsdyer/researchgrants",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "NSERC fiscal-year awards expenditure files on the Open Government Portal."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "University research award and expenditure summaries"
   }
 }
