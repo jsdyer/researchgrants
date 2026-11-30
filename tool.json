@@ -1,7 +1,7 @@
 {
   "id": "researchgrants",
   "title": "Research Grants",
-  "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
+  "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
   "category": "disclosures",
   "icon": "file-check-2",
   "tags": [
@@ -10,7 +10,9 @@
     "university",
     "research",
     "funding",
-    "grants"
+    "grants",
+    "SSHRC",
+    "CIHR"
   ],
   "url": "/researchgrants/",
   "source": "https://github.com/jsdyer/researchgrants",
@@ -18,14 +20,14 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "NSERC fiscal-year awards expenditure files on the Open Government Portal."
+    "detail": "Official fiscal payment records published by NSERC, SSHRC and CIHR."
   },
   "result_directory": {
     "path": "results/",
     "title": "University research award and expenditure summaries"
   },
   "dataset": {
-    "title": "NSERC fiscal research award expenditures",
+    "title": "Canadian research grant fiscal payments by agency",
     "section": "sources"
   }
 }

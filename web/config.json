@@ -1,9 +1,8 @@
 {
   "id": "researchgrants",
   "name": "Research Grants",
-  "searchTitle": "Canadian NSERC research awards by institution and fiscal year",
-  "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
-  "creator": "Natural Sciences and Engineering Research Council of Canada",
+  "searchTitle": "Canadian research grants by agency, institution and fiscal year",
+  "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
   "sources": [
     [
       "NSERC award and expenditure files",
@@ -12,9 +11,17 @@
     [
       "NSERC awards database",
       "https://nserc-crsng.canada.ca/en/awards-database"
+    ],
+    [
+      "SSHRC payments",
+      "https://open.canada.ca/data/en/dataset/b4e2b302-9bc6-4b33-b880-6496f8cef0f1"
+    ],
+    [
+      "CIHR annual investments",
+      "https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3"
     ]
   ],
-  "note": "The dollar amount is the expenditure recorded for that fiscal year in Canadian dollars. An application can have more than one expenditure, and its competition can predate the fiscal year. The geography is the institution’s location. This edition covers NSERC.",
+  "note": "Amounts are in Canadian dollars for the fiscal period printed by each agency. NSERC reports expenditures, SSHRC reports payments and CIHR reports the amount paid in the fiscal year. One project can receive several payments. Geography follows the institution administering the funds. Each agency’s coverage is shown above.",
   "columns": [
     "Project title",
     "Province or other location",
@@ -23,13 +30,15 @@
     "Funding program",
     "Research subject",
     "Recipient",
-    "Fiscal expenditure (CAD)",
+    "Fiscal amount (CAD)",
     "Competition year",
-    "Application ID"
+    "Agency file or application ID",
+    "Funding agency"
   ],
   "groupLabel": "Locations",
   "facetIndex": 2,
   "show": [
+    10,
     3,
     2,
     4,
@@ -51,7 +60,8 @@
       "where": [
         3,
         "University of British Columbia"
-      ]
+      ],
+      "agency": "NSERC"
     },
     {
       "slug": "dalhousie-research-funding",
@@ -62,7 +72,8 @@
       "where": [
         3,
         "Dalhousie University"
-      ]
+      ],
+      "agency": "NSERC"
     },
     {
       "slug": "waterloo-research-funding",
@@ -73,7 +84,20 @@
       "where": [
         3,
         "University of Waterloo"
-      ]
+      ],
+      "agency": "NSERC"
+    },
+    {
+      "slug": "ontario-sshrc-research-payments",
+      "title": "SSHRC research payments in Ontario",
+      "agency": "SSHRC",
+      "group": "Ontario"
+    },
+    {
+      "slug": "nova-scotia-cihr-health-research-funding",
+      "title": "CIHR health research funding in Nova Scotia",
+      "agency": "CIHR",
+      "group": "Nova Scotia"
     }
   ],
   "related": [
@@ -98,9 +122,14 @@
     2025
   ],
   "inputs": {
-    "awards": "https://www.nserc-crsng.gc.ca/opendata/NSERC_FY{year}_Expenditures.csv"
+    "awards": "https://www.nserc-crsng.gc.ca/opendata/NSERC_FY{year}_Expenditures.csv",
+    "sshrc": "https://www.sshrc-crsh.gc.ca/opendata/SSHRC_FY{year}_Expenditures.csv",
+    "cihr": {
+      "2024-25": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/b9d0adcd-a898-4e70-9dca-5b96db76ffe3/download/cihr_investments_investissements_irsc_202425.xlsx",
+      "2025-26": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/c7b21862-428e-4107-aa32-0b4a41d368cf/download/cihr_investments_investissements_irsc_202526.xlsx"
+    }
   },
-  "sourceLine": "NSERC fiscal-year awards expenditure files on the Open Government Portal.",
+  "sourceLine": "Official fiscal payment records published by NSERC, SSHRC and CIHR.",
   "directoryTitle": "University research award and expenditure summaries",
   "example": "ocean",
   "cron": "41 9 4 * *",
@@ -110,5 +139,18 @@
     "33": "University of Waterloo",
     "79": "Dalhousie University"
   },
-  "extraFacet": 3
+  "extraFacet": 3,
+  "creators": [
+    "Natural Sciences and Engineering Research Council of Canada",
+    "Social Sciences and Humanities Research Council of Canada",
+    "Canadian Institutes of Health Research"
+  ],
+  "sshrcYears": [
+    2023,
+    2024
+  ],
+  "locationAliases": {
+    "Québec": "Quebec",
+    "Yukon Territory": "Yukon"
+  }
 }

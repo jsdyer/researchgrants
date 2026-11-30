@@ -14,7 +14,13 @@ def esc(value):return escape(str(value),quote=True)
 def link(url,text):return f'<a href="{esc(url)}">{esc(text)}</a>'
 def fmt(value):return f'{value:,}' if isinstance(value,int) else str(value)
 def read(path):return json.loads(path.read_bytes())
+def agency(row):
+    return row[10] if len(row) > 10 else 'NSERC'
+
+
 def match(row,p,c):
+    if p.get('agency') and agency(row) != p['agency']:
+        return False
     return (not p.get('group') or row[1]==p['group']) and (not p.get('facet') or str(row[c['facetIndex']]).casefold()==p['facet'].casefold()) and all(w in ' '.join(map(str,row)).casefold() for w in p.get('q','').casefold().split()) and (p.get('where') is None or row[p['where'][0]]==p['where'][1])
 
 def highlights(rows,c):
@@ -27,10 +33,16 @@ def highlights(rows,c):
             if values: parts.append(f'The median from {stage} was {median(values):g} days across {len(values):,} bills with both dates.')
         return ' '.join(parts)
     if slug=='researchgrants':
-        year=max(r[2] for r in rows)
-        period=[r for r in rows if r[2]==year]
-        total=sum(Decimal(r[7]) for r in period)
-        return f'In fiscal year {year}, NSERC recorded {len(period):,} expenditures totalling CAD {total:,.2f} for this selection.'
+        lines = []
+        measures = {'NSERC': 'expenditures', 'SSHRC': 'payments', 'CIHR': 'fiscal payment records'}
+        for funder in sorted({agency(r) for r in rows}):
+            agency_rows = [r for r in rows if agency(r) == funder]
+            year = max(r[2] for r in agency_rows)
+            period = [r for r in agency_rows if r[2] == year]
+            total = sum(Decimal(r[7]) for r in period)
+            lines.append(f'In fiscal year {year}, {funder} recorded {len(period):,} {measures[funder]} '
+                         f'totalling CAD {total:,.2f} for this selection.')
+        return ' '.join(lines)
     if slug=='pollutantledger':
         return f'{len(rows):,} facilities have reported releases in this selection. Their earliest release year is {min(r[6] for r in rows)} and their latest is {max(r[7] for r in rows)}.'
     if slug=='saraatlas':
@@ -68,7 +80,7 @@ def build(root=ROOT):
         else:
             dataset={'@type':'Dataset','@id':base+'#dataset','name':tool['dataset']['title'],
                      'description':c['description']+' '+snap['period'],'url':base+'#sources',
-                     'creator':{'@type':'Organization','name':c['creator']},'license':c['license'],
+                     'creator':[{'@type':'Organization','name':name} for name in c['creators']],'license':c['license'],
                      'isBasedOn':[url for _,url in c['sources']]}
             shell=add_search_metadata(shell,tool,category='ReferenceApplication',datasets=[dataset])
         (target/'index.html').write_text(shell)
@@ -79,14 +91,16 @@ def build(root=ROOT):
         selected=[r for r in allrows if match(r,p,c)]
         if not selected:raise ValueError('Empty example: '+p['slug'])
         intro=highlights(selected,c)
-        query={k:p[k] for k in ['group','facet','q'] if p.get(k)}
+        query={k:p[k] for k in ['group','facet','q','agency'] if p.get(k)}
         if p.get('where'):query['extra']=p['where'][1]
         if p.get('facet') and selected:query['facet']=selected[0][c['facetIndex']]
         url=base+('?'+urlencode(query) if query else '')
-        columns=[0]+[i for i in c['show'] if i and i not in [10,11] and i!=c.get('detailFile')][:6]
+        columns = [0, 10, 2, 3, 7, 4]
         table='<div class="scroll"><table><thead><tr>'+''.join('<th>'+esc(c['columns'][i])+'</th>' for i in columns)+'</tr></thead><tbody>'
         for row in selected[:25]:
-            table+='<tr>'+''.join('<td>'+esc(fmt(row[i]) if row[i] not in ('',None) else '—')+'</td>' for i in columns)+'</tr>'
+            values = [agency(row) if i == 10 else row[i] for i in columns]
+            cells = ''.join('<td>' + esc(fmt(v) if v not in ('', None) else '—') + '</td>' for v in values)
+            table += '<tr>' + cells + '</tr>'
         table+='</tbody></table></div>'
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))

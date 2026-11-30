@@ -36,5 +36,6 @@ class PublicationTests(unittest.TestCase):
         page=(ROOT/'dist/index.html').read_text()
         data=json.loads(search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1))
         ds=next(x for x in data['@graph'] if x['@type']=='Dataset')
-        self.assertEqual(ds['creator']['@type'],'Organization')
+        self.assertEqual(len(ds['creator']), 3)
+        self.assertTrue(all(c['@type'] == 'Organization' for c in ds['creator']))
         self.assertTrue(ds['license'].startswith('https://') and ds['isBasedOn'])

@@ -32,7 +32,9 @@ jobs:
           node-version: '24'
       - name: Refresh official source records
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python3 scripts/refresh.py
+        run: |
+          python3 -m pip install -r scripts/refresh-requirements.txt
+          python3 scripts/refresh.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder

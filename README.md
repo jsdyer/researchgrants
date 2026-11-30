@@ -1,17 +1,22 @@
 # Research Grants
 
-Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
+Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
 
 <!-- coolcode:guide -->
-The dollar amount is the expenditure recorded for that fiscal year in Canadian dollars. An application can have more than one expenditure, and its competition can predate the fiscal year. The geography is the institution’s location. This edition covers NSERC.
+Amounts are in Canadian dollars for the fiscal period printed by each agency. NSERC reports expenditures, SSHRC reports payments and CIHR reports the amount paid in the fiscal year. One project can receive several payments. Geography follows the institution administering the funds. Each agency’s coverage is shown above.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
 
-NSERC fiscal-year awards expenditure files on the Open Government Portal. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
+Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
 
 - [NSERC award and expenditure files](https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e)
 - [NSERC awards database](https://nserc-crsng.canada.ca/en/awards-database)
+
+- [SSHRC fiscal payments](https://open.canada.ca/data/en/dataset/b4e2b302-9bc6-4b33-b880-6496f8cef0f1)
+- [CIHR annual investments](https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3)
+
+The refresh reads each complete annual payment source once. SSHRC uses the payment row’s fiscal year and excludes earlier-year batch records carried in a newer file. SSHRC split payments sharing a file number and CIHR changes of administering institution are retained. The CIHR import reads only the grant and award rows and joins the paid institution code to one location. It excludes partner and investigator tables, cumulative quarterly files and lifetime award totals. Saved summaries group fiscal dollars by agency and fiscal period.
 
 ## Expand or customize
 
@@ -22,6 +27,7 @@ Edit `web/config.json` to set the default group, add a saved search to `pages`, 
 Use Python 3.12 and Node 22 or later. Run from the repository root.
 
 ```sh
+python3 -m pip install -r scripts/refresh-requirements.txt
 python3 scripts/refresh.py
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v

@@ -1,6 +1,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import re
 from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright, expect
@@ -24,6 +25,12 @@ try:
         if page.locator('#rows details').count():
             page.locator('#rows summary').first.click()
             expect(page.locator('#rows details table tbody tr').first).to_be_visible()
+        page.locator('#agency').select_option('CIHR')
+        expect(page.locator('#rows li').first).to_contain_text('CIHR')
+        expect(page).to_have_url(re.compile(r'agency=CIHR'))
+        page.reload()
+        expect(page.locator('#agency')).to_have_value('CIHR')
+        expect(page.locator('#rows li').first).to_contain_text('CIHR')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         (ROOT/'browser-checks').mkdir(exist_ok=True)
         page.screenshot(path=str(ROOT/'browser-checks/mobile.png'))
