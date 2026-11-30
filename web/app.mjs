@@ -65,7 +65,8 @@ async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=params.get('group'); const defaults=cfg.defaultGroup;
-  group.value=index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
+  const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
+  group.value=!requested&&cfg.allowAll&&hasSearch?'':index.groups.some(g=>g.label===requested)?requested:(index.groups.some(g=>g.label===defaults)?defaults:(cfg.allowAll?'':index.groups.at(-1).label));
   query.value=params.get('q')||'';
   function filter(updateURL) {
     page=0;
@@ -86,6 +87,7 @@ async function main() {
       for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
+      if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
       history.replaceState(null,'',url);
     }
     draw(cfg);

@@ -46,22 +46,34 @@
       "slug": "ubc-research-funding",
       "title": "NSERC research funding at the University of British Columbia",
       "group": "British Columbia",
-      "q": "University British Columbia",
-      "facet": ""
+      "q": "",
+      "facet": "",
+      "where": [
+        3,
+        "University of British Columbia"
+      ]
     },
     {
       "slug": "dalhousie-research-funding",
       "title": "Dalhousie University NSERC research funding",
       "group": "Nova Scotia",
-      "q": "Dalhousie",
-      "facet": ""
+      "q": "",
+      "facet": "",
+      "where": [
+        3,
+        "Dalhousie University"
+      ]
     },
     {
       "slug": "waterloo-research-funding",
       "title": "University of Waterloo NSERC research funding",
       "group": "Ontario",
-      "q": "University Waterloo",
-      "facet": ""
+      "q": "",
+      "facet": "",
+      "where": [
+        3,
+        "University of Waterloo"
+      ]
     }
   ],
   "related": [
@@ -72,6 +84,10 @@
     [
       "Grant Trail",
       "https://coolcode.ca/granttrail/"
+    ],
+    [
+      "How much NSERC funding did Dalhousie record in fiscal 2025?",
+      "https://coolcode.ca/field-notes/dalhousie-nserc-expenditures-2025/"
     ]
   ],
   "fiscalYears": [
@@ -88,5 +104,11 @@
   "directoryTitle": "University research award and expenditure summaries",
   "example": "ocean",
   "cron": "41 9 4 * *",
-  "license": "https://open.canada.ca/en/open-government-licence-canada"
+  "license": "https://open.canada.ca/en/open-government-licence-canada",
+  "institutions": {
+    "2": "University of British Columbia",
+    "33": "University of Waterloo",
+    "79": "Dalhousie University"
+  },
+  "extraFacet": 3
 }

@@ -16,7 +16,7 @@ def collect(source,config,stage):
                 amount=Decimal(r['AwardAmount'])
                 title=r['ApplicationTitle'].strip() or r['ProgramNameEN']
                 area=r.get('ResearchSubjectEN','') or r.get('AreaOfApplicationEN','')
-                records.append([title,r['ProvinceEN'] or r['CountryEN'] or 'Unspecified',fiscal,r['Institution-Établissement'],r['ProgramNameEN'],area,r['Name-Nom'],format(amount,'.2f'),r['CompetitionYear-Année de concours'],r['ApplicationID']])
+                records.append([title,r['ProvinceEN'] or r['CountryEN'] or 'Unspecified',fiscal,config['institutions'].get(r['OrganizationID'],r['Institution-Établissement'].strip()),r['ProgramNameEN'],area,r['Name-Nom'],format(amount,'.2f'),r['CompetitionYear-Année de concours'],r['ApplicationID']])
     records.sort(key=lambda r:(-int(r[2]),r[3],r[0]))
     return records,f"NSERC fiscal years {min(config['fiscalYears'])}–{max(config['fiscalYears'])}"
 
