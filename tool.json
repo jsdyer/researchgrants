@@ -23,5 +23,9 @@
   "result_directory": {
     "path": "results/",
     "title": "University research award and expenditure summaries"
+  },
+  "dataset": {
+    "title": "NSERC fiscal research award expenditures",
+    "section": "sources"
   }
 }
