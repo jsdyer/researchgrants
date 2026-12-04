@@ -76,6 +76,8 @@ def project_pages(base,c,rows,render):
         title=p['name']+' · '+p['topic']
         cards.append(f'<section class="card"><h2>{link(targets[file],title)}</h2><p>{esc(p["summary"])}</p><strong>{total_line}</strong>{bars}</section>')
         aliases=' · '.join(dict.fromkeys(r[6] for r in records))
+        people=' · '.join(link(base+'?'+urlencode(dict(group=row[1],extra=row[3],q='name:'+name))+'#matches',name)
+                          for name in dict.fromkeys(r[6] for r in records))
         latest=max(p['records'])
         read=link(c['nsercDatabase']+'/'+str(p['records'][latest]),'Read the '+latest+' NSERC award summary and team details')
         others='<div class="actions">'+''.join(link(targets[o['file']],o['name']) for o in projects if o!=p)+'</div>'
@@ -86,7 +88,8 @@ def project_pages(base,c,rows,render):
         <section class="card"><h2>{total_line}</h2>
         <p>Select a fiscal year to open the official NSERC record or search. Look for the award summary, co-researchers and instalment details.</p>{bars}
         <p>Only fiscal years with a matching row in this edition appear. Funding outside those years may be missing. A competition year can precede several payments.</p></section>
-        <p>{link(lookup(base,row),'Inspect the original fiscal rows')} · {link(base+'?'+urlencode(dict(group=row[1],extra=row[3],agency='NSERC',q=row[6].split(',')[0]))+'#matches','Search this surname at Dalhousie')}</p>
+        <p>{link(lookup(base,row),'Inspect the original fiscal rows')}</p>
+        <p>Search Dalhousie records under each published spelling. A name can refer to more than one person.</p><p>{people}</p>
         <p>These descriptions summarize proposed work. Check the linked records for the original wording.</p>
         <h2>Explore the other projects</h2>{others}</article>'''
         render('results/'+p['slug']+'/',title+' at Dalhousie University',p['summary']+' '+total_line+'.',body)

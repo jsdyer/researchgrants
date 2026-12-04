@@ -53,6 +53,9 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('BreadcrumbList',page)
             for record in project['records'].values():
                 self.assertIn(cfg['nsercDatabase']+'/'+str(record),page)
+        gu=(ROOT/'dist/results/jason-gu-marine-engineering/index.html').read_text()
+        self.assertIn('q=name%3AGu%2C+Jason#matches',gu)
+        self.assertIn('q=name%3AGu%2C+Jason+JZ#matches',gu)
         transfers=json.loads((ROOT/'dist/data/shared-files.json').read_text())
         self.assertTrue(transfers)
         self.assertTrue(all(len({r[1] for r in rows})>1 for rows in transfers.values()))
