@@ -1,4 +1,4 @@
-import {selectRows, sourceLink} from './model.mjs';
+import {selectRows, sourceLink, fileNumber, fileKey, groupFiles, yearly, money, official} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
 const group = $('group'), facet = $('facet'), query = $('query'), output = $('rows'), status = $('status');
@@ -25,37 +25,71 @@ function options(select, labels, first) {
 function field(dl, label, value) {
   dl.append(el('dt', label), el('dd', String(value)));
 }
+let files, transfers;
+function link(label, href) {
+  const a=el('a',label);
+  a.href=href;
+  a.referrerPolicy='no-referrer';
+  return a;
+}
+function search(row,q,agency='') {
+  return '?'+new URLSearchParams({group:row[1],agency,q})+'#matches';
+}
+function historyPanel(row) {
+  const key=fileKey(row);
+  const entries=key ? transfers[key] || files.get(key) : [row];
+  const years=yearly(entries);
+  const panel=el('details');
+  panel.open=row===found[page*take];
+  panel.append(el('summary',key ? 'Funding by year · '+money(years.reduce((n,y)=>n+y.cents,0))+' CAD across '+years.length+' reported '+(years.length===1?'year':'years') : 'About this fiscal amount'));
+  if (!key) {
+    panel.append(el('p','No usable agency file number was supplied. This amount covers one row. Explore the recipient or title to look for other years.'));
+    return panel;
+  }
+  panel.append(el('p','All saved rows for '+row[10]+' file '+fileNumber(row)+', including other locations and years your filters may hide. Only years with a matching row appear.'));
+  const max=Math.max(1,...years.map(y=>Math.abs(y.cents)));
+  for (const y of years) {
+    const line=el('div'); line.className='year';
+    const bar=el('span'); bar.className='bar'; bar.setAttribute('aria-hidden','true');
+    const fill=el('i'); fill.style.width=(100*Math.abs(y.cents)/max)+'%';
+    if(y.cents<0)fill.className='negative';
+    bar.append(fill);
+    line.append(el('span',y.year),bar,el('strong',money(y.cents)+(y.count>1?' ('+y.count+' rows)':'')));
+    panel.append(line);
+  }
+  if(years.some(y=>y.cents<0)) panel.append(el('small','Bars show size. A minus sign marks a negative amount.'));
+  if(transfers[key]) {
+    const places=el('p','This file appears in several locations. ');
+    for(const place of new Set(entries.map(r=>r[1]))) {
+      places.append(link(place,search(entries.find(r=>r[1]===place),'file:'+fileNumber(row),row[10])),' ');
+    }
+    panel.append(places);
+  }
+  return panel;
+}
 function draw(cfg) {
   output.replaceChildren();
   for (const row of found.slice(page * take, (page + 1) * take)) {
-    const item = el('li'), title = el('h3', row[0]), details = el('dl');
-    for (const i of cfg.show) {
-      if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
-    }
-    item.append(title, details);
-    for (const [i,label] of cfg.links || []) {
-      const url = sourceLink(row[i]);
-      if (url) { const a=el('a', label); a.href=url; item.append(a, document.createTextNode(' ')); }
-    }
-    if (cfg.detailFile && row[cfg.detailFile]) {
-      const more=el('details'); more.append(el('summary',cfg.detailLabel));
-      more.addEventListener('toggle', async () => {
-        if (!more.open || more.dataset.loaded) return;
-        more.dataset.loaded='yes';
-        try {
-          const key = String(row[cfg.detailFile]);
-          const bucket = [...key].reduce((sum, c) => sum + c.codePointAt(0), 0) % 257;
-          const detail = (await fetchJSON('data/details/'+bucket+'.json'))[key];
-          const wrapper=el('div'); wrapper.className='scroll';
-          const table=el('table'), head=el('tr');
-          for (const label of cfg.detailColumns) head.append(el('th',label));
-          const thead=el('thead');
-          thead.append(head);const tbody=el('tbody');
-          for (const entry of detail) {const tr=el('tr');for (const val of entry) tr.append(el('td', val === null ? 'Unreported' : val));tbody.append(tr);}
-          table.append(thead,tbody);wrapper.append(table);more.append(wrapper);
-        } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
-      }); item.append(more);
-    }
+    const item=el('li'), title=el('h3'), id=fileNumber(row);
+    const project=row[10]==='NSERC' && cfg.projects.find(p=>p.file===id);
+    const destination=search(row,id?'file:'+id:row[0],row[10]);
+    const profile=project && 'results/'+project.slug+'/';
+    title.append(link(row[0],profile || destination));
+    item.append(el('p',row[10]+' · Fiscal '+row[2]+' · '+row[3]),title);
+    const credit=el('p');
+    if(row[6])credit.append(link(row[6],search(row,'name:'+row[6])),' · ');
+    credit.append(el('strong',money(Math.round(Number(row[7])*100))+' CAD'));
+    item.append(credit);
+    const actions=el('div'); actions.className='actions';
+    if(profile)actions.append(link('Explore this project',profile));
+    const [label,url]=official(row,cfg);
+    if(sourceLink(url))actions.append(link(label,url));
+    if(row[10]==='NSERC' && !profile)actions.append(link('Annual file (CSV)',cfg.inputs.awards.replace('{year}',row[2])));
+    actions.append(link(id?'Link to this file':'Search this title',destination));
+    item.append(actions,historyPanel(row));
+    const details=el('dl');
+    for(const i of [9,4,5,8]) if(row[i] && (i!==9 || id)) field(details,cfg.columns[i],row[i]);
+    item.append(details);
     output.append(item);
   }
   status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
@@ -63,6 +97,7 @@ function draw(cfg) {
 }
 async function main() {
   const [cfg,index] = await Promise.all([fetchJSON('config.json'),fetchJSON('data/index.json')]);
+  transfers=await fetchJSON("data/shared-files.json");
   options(group,index.groups.map(i=>i.label),cfg.allowAll?'All '+cfg.groupLabel.toLowerCase():'');
   const requested=cfg.locationAliases?.[params.get('group')] ?? params.get('group'); const defaults=cfg.defaultGroup;
   const hasSearch=['q','facet','extra','scope'].some(k=>params.has(k));
@@ -104,7 +139,7 @@ async function main() {
         return cached.get(g.file);
       }));
       if(seq!==serial)return;
-      rows=data.flat(); const values=[...new Set(rows.map(r=>String(r[cfg.facetIndex]??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+      rows=data.flat(); files=groupFiles(rows); const values=[...new Set(rows.map(r=>String(r[cfg.facetIndex]??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
       options(facet,values,'All'); facet.value=values.includes(selectedFacet)?selectedFacet:'';
       if ($('extra')) {
         const choices=[...new Set(rows.map(r=>r[cfg.extraFacet]).filter(Boolean))].sort();
@@ -121,5 +156,6 @@ async function main() {
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';agency.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
+  if(location.hash==='#matches') $('matches').scrollIntoView();
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});

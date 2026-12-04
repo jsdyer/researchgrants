@@ -1,14 +1,21 @@
 # Research Grants
 
-Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
+Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
 
 <!-- coolcode:guide -->
-Amounts are in Canadian dollars for the fiscal period printed by each agency. NSERC reports expenditures, SSHRC reports payments and CIHR reports the amount paid in the fiscal year. One project can receive several payments. Geography follows the institution administering the funds. Each agency’s coverage is shown above.
+Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000.
+For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
 
-Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
+The [Dalhousie engineering comparison](https://coolcode.ca/researchgrants/results/dalhousie-engineering/) links four project guides. On December 4, 2026 the 14 NSERC detail records were checked against the agency, application ID, recipient, institution, amount and fiscal year. The project descriptions paraphrase proposed work. A co-researcher listing describes the team and does not allocate a share of the grant.
+
+Every other NSERC row links to an agency search using the application number or a title fragment if unavailable. Check the matching title, year and recipient before relying on a result. SSHRC and CIHR rows link to their annual source files. Opening an external search sends the displayed identifier or title to NSERC. Local searches and filters stay in the browser and its address bar. Shared links can include the search terms.
+
+Select a title to open its guide or file search. Use `file:RGPIN-2020-03960` for an exact file number in the selected location or `name:Cada, Michael` for a matching recipient spelling. The amount chart combines all retained rows for the agency and file, including split payments and institution changes. It ignores the current filters and keeps negative adjustments. Fiscal years without rows are omitted. Records missing usable identifiers stay separate. Never interpret fiscal amounts as a professor’s salary or assume the files cover the entire award.
+
+Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. Choosing an official source link opens the provider website.
 
 - [NSERC award and expenditure files](https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e)
 - [NSERC awards database](https://nserc-crsng.canada.ca/en/awards-database)
@@ -19,6 +26,8 @@ Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result 
 The refresh reads each complete annual payment source once. SSHRC uses the payment row’s fiscal year and excludes earlier-year batch records carried in a newer file. SSHRC split payments sharing a file number and CIHR changes of administering institution are retained. The CIHR import reads only the grant and award rows and joins the paid institution code to one location. It excludes partner and investigator tables, cumulative quarterly files and lifetime award totals. Saved summaries group fiscal dollars by agency and fiscal period.
 
 ## Expand or customize
+
+To add another project to the Dalhousie comparison, append a unique `slug`, `name`, `topic`, NSERC `file`, original short `summary` and `records` mapping to `projects` in `web/config.json`. Check each fiscal year against the NSERC detail page before adding its numeric page ID. Run `python3 scripts/check_award_links.py` to verify all mapped IDs against the live records, or add `--saved DIRECTORY` for copies named `NUMBER.html`. Check the descriptions and team notes by hand. For years without a reviewed ID the builder generates a labelled agency search. Keep the comparison introduction and any editorial connections current. Register the new path in `tool.json` and the hub after deployment. The builder regenerates the chart totals, sitemap and small cross-location file index from the checked-in edition. It makes no live requests.
 
 Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 

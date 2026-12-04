@@ -2,7 +2,7 @@
   "id": "researchgrants",
   "name": "Research Grants",
   "searchTitle": "Canadian research grants by agency, institution and fiscal year",
-  "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
+  "description": "Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files.",
   "sources": [
     [
       "NSERC award and expenditure files",
@@ -152,5 +152,58 @@
   "locationAliases": {
     "Québec": "Quebec",
     "Yukon Territory": "Yukon"
-  }
+  },
+  "projects": [
+    {
+      "slug": "jason-gu-marine-engineering",
+      "name": "Jason Gu",
+      "topic": "Marine engineering training",
+      "file": "528099-2019",
+      "records": {
+        "2021": 719583,
+        "2022": 751524,
+        "2023": 775977,
+        "2024": 788921
+      },
+      "summary": "The CREATE program trained marine engineers. NSERC lists underwater robots, communications at sea and networks of sensors among its subjects. The first row names Jason Gu and later rows use Jason JZ Gu. The application ID connects them."
+    },
+    {
+      "slug": "ezz-el-masry-analog-circuits",
+      "name": "Ezz El-Masry",
+      "topic": "Smaller analog circuits",
+      "file": "RGPIN-2016-05681",
+      "records": {
+        "2021": 732479,
+        "2022": 751583,
+        "2023": 767163
+      },
+      "summary": "As transistors shrink, leakage and small manufacturing differences can change how a circuit handles a signal. This project explored how to design analog circuits with newer transistor shapes, including FinFETs."
+    },
+    {
+      "slug": "michael-cada-photonics",
+      "name": "Michael Cada",
+      "topic": "Amplifying light on a chip",
+      "file": "RGPIN-2020-03960",
+      "records": {
+        "2021": 739592,
+        "2022": 751572,
+        "2023": 771544,
+        "2024": 802558,
+        "2025": 823856
+      },
+      "summary": "Could moving electrons supply energy to amplify light inside a tiny device? The proposal explores how electrons and photons interact, with possible uses in optical switches, sensors and signal processing."
+    },
+    {
+      "slug": "zhizhang-chen-modelling",
+      "name": "Zhizhang Chen",
+      "topic": "Modelling electronic systems",
+      "file": "RGPIN-2018-05364",
+      "records": {
+        "2021": 736332,
+        "2022": 751574
+      },
+      "summary": "A design can span nanometre components and equipment metres across. The project sought numerical methods to model how electromagnetic fields, heat and mechanical forces interact across those scales."
+    }
+  ],
+  "nsercDatabase": "https://nserc-crsng.canada.ca/en/awards-database"
 }

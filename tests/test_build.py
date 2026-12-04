@@ -39,3 +39,20 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len(ds['creator']), 3)
         self.assertTrue(all(c['@type'] == 'Organization' for c in ds['creator']))
         self.assertTrue(ds['license'].startswith('https://') and ds['isBasedOn'])
+
+    def test_engineering_guides(self):
+        cfg=json.loads((ROOT/'web/config.json').read_text())
+        comparison=(ROOT/'dist/results/dalhousie-engineering/index.html').read_text()
+        sitemap=(ROOT/'dist/sitemap.xml').read_text()
+        self.assertIn('$1,200,000.00',comparison)
+        for project in cfg['projects']:
+            route='results/'+project['slug']+'/'
+            self.assertIn(route,sitemap)
+            self.assertIn(route,comparison)
+            page=(ROOT/'dist'/route/'index.html').read_text()
+            self.assertIn('BreadcrumbList',page)
+            for record in project['records'].values():
+                self.assertIn(cfg['nsercDatabase']+'/'+str(record),page)
+        transfers=json.loads((ROOT/'dist/data/shared-files.json').read_text())
+        self.assertTrue(transfers)
+        self.assertTrue(all(len({r[1] for r in rows})>1 for rows in transfers.values()))

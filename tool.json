@@ -1,7 +1,7 @@
 {
   "id": "researchgrants",
   "title": "Research Grants",
-  "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
+  "description": "Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files.",
   "category": "disclosures",
   "icon": "file-check-2",
   "tags": [
@@ -12,7 +12,10 @@
     "funding",
     "grants",
     "SSHRC",
-    "CIHR"
+    "CIHR",
+    "Dalhousie University",
+    "award summaries",
+    "researchers"
   ],
   "url": "/researchgrants/",
   "source": "https://github.com/jsdyer/researchgrants",
@@ -29,5 +32,27 @@
   "dataset": {
     "title": "Canadian research grant fiscal payments by agency",
     "section": "sources"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "results/dalhousie-engineering/",
+      "title": "Follow four Dalhousie engineering grants across fiscal years"
+    },
+    {
+      "path": "results/jason-gu-marine-engineering/",
+      "title": "Jason Gu · Marine engineering training"
+    },
+    {
+      "path": "results/ezz-el-masry-analog-circuits/",
+      "title": "Ezz El-Masry · Smaller analog circuits"
+    },
+    {
+      "path": "results/michael-cada-photonics/",
+      "title": "Michael Cada · Amplifying light on a chip"
+    },
+    {
+      "path": "results/zhizhang-chen-modelling/",
+      "title": "Zhizhang Chen · Modelling electronic systems"
+    }
+  ]
 }
