@@ -75,7 +75,7 @@ def build(root=ROOT):
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'MARK':prefix+'grants.svg','CSS':prefix+'style.css?v=folio','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             graph={'@context':'https://schema.org','@type':'WebPage','url':base+route,

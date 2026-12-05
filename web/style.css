@@ -15,3 +15,32 @@
 .project h2{margin-top:.25rem}
 .project .year a{font-weight:650}
 @media(max-width:530px){.year{gap:.45rem;font-size:.91rem}.results dl{grid-template-columns:1fr}.results dd{margin-bottom:.3rem}.actions a{padding:.55rem}.results .year{grid-template-columns:auto 1fr}.results .year .bar{grid-row:2;grid-column:1/-1}.results .year strong{text-align:right}}
+
+/* A bookplate and a ruled search desk for the funding archive. */
+:root{--ink:#422448;--line:#d8caca;--muted:#615764;color:#332837;background:#faf7ef}
+a{color:#603768}
+header{border-bottom:2px solid var(--ink)}
+.imprint,.cover{display:flex;align-items:center;gap:.65rem}
+.cover{gap:1.4rem;margin:.4rem 0 1.5rem}
+.cover h1{margin:0 0 .35rem;letter-spacing:-.035em}
+.cover p:last-child{margin:.45rem 0 0}
+form{border-radius:0;border-top:5px solid var(--ink);box-shadow:0 4px 0 #e9dfcc;grid-template-columns:repeat(3,minmax(0,1fr))}
+form label,.order{min-width:0}
+input,select,.actions a{border-color:#a599a5}
+.buttons button{flex:1}
+.starter,.results details[open],th{background:#f4ecda}
+.starter{border-left:4px solid #c48620;border-radius:0}
+.guide{margin:.5rem 0 1rem}
+summary{cursor:pointer}
+.order{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-weight:650}
+.results>li{border-top:3px solid var(--ink)}
+.results>li>p:first-child{color:var(--muted);font-weight:650}
+.bar{background:#e4dbe7}.bar i{background:#69416f}
+@media(max-width:760px){form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+  header{flex-wrap:wrap;gap:.55rem}
+  header nav{width:100%;justify-content:space-between}
+  .cover img{display:none}
+  form{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:531px){body:has(.cover) .imprint img{display:none}}

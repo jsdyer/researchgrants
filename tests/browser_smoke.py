@@ -22,6 +22,17 @@ try:
         expect(page.locator('#status')).to_contain_text('No matches')
         page.get_by_role('button',name='Clear',exact=True).click()
         expect(page.locator('#rows li').first).to_be_visible()
+        page.locator('#order').select_option('amount')
+        expect(page).to_have_url(re.compile(r'order=amount'))
+        page.reload()
+        expect(page.locator('#order')).to_have_value('amount')
+        expect(page.locator('#rows li').first).to_be_visible()
+        amounts=page.locator('#rows li > p > strong').all_text_contents()
+        import decimal
+        values=[decimal.Decimal(a.replace('$','').replace(',','').split()[0]) for a in amounts]
+        assert values and values==sorted(values,reverse=True)
+        page.locator('#clear').click()
+        expect(page.locator('#order')).to_have_value('')
         summary=page.locator('#rows summary').first
         expect(page.locator('#rows details p').first).to_be_visible()
         summary.click()

@@ -105,6 +105,14 @@ async function main() {
   query.value=params.get('q')||'';
   const agency = $('agency');
   agency.value = ['NSERC','SSHRC','CIHR'].includes(params.get('agency')) ? params.get('agency') : '';
+  const order = $('order');
+  const orders = new Map([
+    ['amount', (a,b) => Number(b[7]) - Number(a[7])],
+    ['latest', (a,b) => String(b[2]).localeCompare(String(a[2]))],
+    ['earliest', (a,b) => String(a[2]).localeCompare(String(b[2]))]
+  ]);
+  if (orders.has(params.get('order'))) order.value=params.get('order');
+  order.addEventListener('change',()=>filter(true));
   function filter(updateURL) {
     page=0;
     const extra = $('extra')?.value;
@@ -119,9 +127,10 @@ async function main() {
       return 12742*Math.asin(Math.sqrt(Math.min(1,a)))<=Number(near);
     }
     found=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&(!agency.value||(r[10]??'NSERC')===agency.value)&&inRadius(r));
+    if (orders.has(order.value)) found.sort(orders.get(order.value));
     if(updateURL) {
       const url=new URL(location.href);
-      for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra],['agency',agency.value]]) {
+      for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra],['agency',agency.value],['order',order.value]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
       if(!group.value && cfg.allowAll) url.searchParams.set('scope','all'); else url.searchParams.delete('scope');
@@ -153,7 +162,7 @@ async function main() {
   agency.addEventListener('change',()=>filter(true));
   facet.addEventListener('change',()=>filter(true));
   $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);});
-  $('clear').addEventListener('click',()=>{query.value='';facet.value='';agency.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
+  $('clear').addEventListener('click',()=>{order.value='';query.value='';facet.value='';agency.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
   if(location.hash==='#matches') $('matches').scrollIntoView();
