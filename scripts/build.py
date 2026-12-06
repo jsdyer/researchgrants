@@ -56,6 +56,28 @@ def highlights(rows,c):
         return ' '.join(f'{r[1]} in {r[3]}: {fmt(r[4])}. Change from the comparable 2019 period: {r[6] or "unavailable"}.' for r in rows[:2])
     return f'{len(rows):,} district results match across {len({r[1] for r in rows})} election editions. Candidate totals and the winning margin refer to each edition’s boundaries.'
 
+def unusual_projects(rows):
+    selected = {
+        ('NSERC', '580719-2022'): ('Maple syrup for endurance?', 'Follow the annual payments for a study of maple syrup and endurance performance.'),
+        ('NSERC', '573640-2022'): ('Whale songs on seismic instruments', 'An undergraduate award supported a project to track whale songs in the lower St. Lawrence using seismic waveforms.'),
+        ('SSHRC', '766-2024-0636'): ('Vampires in Victorian Britain', 'A history scholarship explored how nineteenth-century Britain portrayed marginalized communities as vampires.'),
+    }
+    cards = []
+    for (agency, number), (title, description) in selected.items():
+        matches = [r for r in rows if r[10] == agency and r[9] == number]
+        if not matches:
+            continue
+        first = matches[0]
+        years = ', '.join(sorted({r[2] for r in matches}))
+        total = sum(Decimal(r[7]) for r in matches)
+        amount = f'{total:,.2f}'.removesuffix('.00')
+        target = lookup('', first)
+        cards.append(f'<a href="{esc(target)}"><strong>{esc(title)}</strong> {esc(description)}'
+                     f'<small>{esc(first[3])} · {agency} · CAD ${amount} recorded for {esc(years)}</small></a>')
+    return ('<section class="finds"><h2>What did the grants fund?</h2><div>' + ''.join(cards) +
+            '</div></section>') if cards else ''
+
+
 def build(root=ROOT):
     web=root/'web'; c=read(web/'config.json');tool=read(root/'tool.json'); snap=read(web/'data/index.json')
     dist=root/'dist'
@@ -122,7 +144,7 @@ def build(root=ROOT):
         listings.append((p,intro))
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+nav+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
     render('results/',c['directoryTitle'],c['description'],directory)
-    body=(web/'search.html').read_text().replace('{{PROJECTS}}',project_links)
+    body=(web/'search.html').read_text().replace('{{PROJECTS}}',project_links).replace('{{FINDS}}',unusual_projects(allrows))
     for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')

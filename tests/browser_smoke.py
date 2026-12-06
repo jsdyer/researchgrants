@@ -17,6 +17,15 @@ try:
         page.on('pageerror',lambda exc:errors.append(str(exc)))
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
+        home=page.url
+        examples=page.locator('.finds a')
+        assert examples.count()==3
+        for i in range(examples.count()):
+            examples.nth(i).click()
+            expect(page.locator('#rows details[open] .year').first).to_be_visible(timeout=20000)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.goto(home)
+            expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
         page.locator('#query').fill('zzzz-nonexistent-example')
         page.get_by_role('button',name='Search',exact=True).click()
         expect(page.locator('#status')).to_contain_text('No matches')
