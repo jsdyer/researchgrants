@@ -73,8 +73,24 @@ summary{cursor:pointer}
 #europe .actions small{flex:1 1 18rem}
 @media(max-width:420px){.grant-tabs a{flex:1;text-align:center;font-size:.91rem;padding:.65rem .25rem}}
 
-#eu-scope-label{margin:.55rem 0 .85rem}
 #europe .year{grid-template-columns:4.7rem minmax(1rem,1fr) 8.5rem;padding:.35rem 0}
 #europe .year strong{text-align:right}
-#eu-caution{font-size:.94rem;padding:.65rem .9rem}
 @media(max-width:420px){#eu-scope-label select{width:100%;font-size:.94rem}#europe .year{grid-template-columns:4.2rem minmax(.5rem,1fr) 7.25rem}}
+.eu-collections{display:flex;gap:.5rem 1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
+.eu-collections .order{margin:0}
+#eu-edition{font-size:.95rem;margin:.5rem 0}
+#eu-coverage{font-size:.93rem}
+#eu-collaboration{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.55rem 0}
+#eu-rank{max-height:19rem;overflow:auto;overscroll-behavior:contain;scroll-padding:.35rem;padding:.3rem}
+#eu-rank button{display:grid;grid-template-columns:minmax(7em,1fr) minmax(2em,2fr) 4em;align-items:center;gap:.6rem;
+  width:100%;background:transparent;color:var(--ink);border:none;text-align:left;font-variant-numeric:tabular-nums}
+#eu-rank button strong{text-align:right}
+#eu-rank button:is(:hover,[aria-pressed="true"]){background:#f4ecda;text-decoration:underline}
+#eu-rank button[aria-pressed="true"] .bar i{background:#136e60}
+#eu-rank-note{font-size:.94rem;max-width:54rem;color:var(--muted)}
+#eu-expand{font-size:.95rem}
+@media(min-width:960px){#eu-search:has(#eu-partner-label:not([hidden])){grid-template-columns:1.3fr 1fr 1fr .9fr}}
+@media(max-width:530px){
+  .eu-collections .order,.eu-collections select{width:100%}
+  #eu-rank button{font-size:.92rem;grid-template-columns:minmax(7em,1.4fr) 1fr 3.5em;gap:.4rem;padding:.3rem}
+}

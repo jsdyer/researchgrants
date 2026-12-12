@@ -1,19 +1,36 @@
 <section id="europe" hidden aria-label="EU research projects">
+  <div class="eu-collections">
   <label class="order" id="eu-scope-label">Collection
     <select id="eu-scope" disabled>
       <option value="projects">Horizon Europe · all countries</option>
       <option value="canada">Canada · across EU programmes</option>
     </select>
   </label>
+  <label class="order" id="eu-programme-label" hidden>Programme
+    <select id="eu-programme"><option value="">All programmes</option></select>
+  </label>
+  </div>
+  <p id="eu-edition" class="edition"></p>
+  <details class="guide" id="eu-coverage">
+    <summary>Why do the Canadian counts differ?</summary>
+    <p>The monthly list covers one programme, Horizon Europe, worldwide. The Canadian file includes projects from other programmes too. Horizon Europe counts can also differ if one file is newer. Many of the same projects appear in both lists. Don’t add their totals.</p>
+    <p id="eu-caution" hidden></p>
+  </details>
   <form id="eu-search" role="search" aria-label="EU research projects">
     <label>Topic, institution or project ID<input id="eu-query" type="search" maxlength="120" placeholder="e.g. ocean, McGill or 101069359"></label>
-    <label>Country on the team<select id="eu-country"><option value="">All countries</option></select></label>
+    <label><span id="eu-country-name">Country on the team</span><select id="eu-country"><option value="">All countries</option></select></label>
+    <label id="eu-partner-label" hidden>Partner country<select id="eu-partner"><option value="">Any partner</option></select></label>
     <div class="buttons"><button id="eu-submit" disabled>Search</button><button class="secondary" type="button" id="eu-clear">Clear</button></div>
   </form>
-  <div class="actions"><button class="secondary" type="button" id="eu-canada" disabled>Canadian partners</button><small id="eu-edition"></small></div>
-  <p id="eu-caution" class="starter" hidden></p>
+  <div class="actions" id="eu-shortcuts"><button class="secondary" type="button" id="eu-canada" disabled>Canadian partners</button></div>
   <p id="eu-status" role="status" tabindex="-1">Loading EU research projects…</p>
   <div id="eu-ready" hidden>
+    <details class="guide" id="eu-collaboration">
+      <summary id="eu-rank-heading">Explore countries on the teams</summary>
+      <p id="eu-rank-note"></p>
+      <div id="eu-rank"></div>
+      <button type="button" class="secondary" id="eu-expand">Show all countries</button>
+    </details>
     <details class="guide" id="eu-chart">
       <summary>Compare by project start year</summary>
       <p>Each bar counts distinct projects matching the search and country. Select a year to see those projects. Future starts are planned. <a href="#eu-source">Check the data</a></p>
@@ -34,7 +51,7 @@
     <h2>Sources and coverage</h2>
     <p id="eu-bulk">European Commission, <a href="https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip">CORDIS Horizon Europe release (CSV ZIP)</a>.</p>
     <p>CoolCode joins project IDs in project.csv, organization.csv and euroSciVoc.csv. Each project counts once, including when several partners are in the same country. The chart groups by startDate, and funding uses ecMaxContribution.</p>
-    <p id="eu-wide" hidden>The separate <a href="https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA">CORDIS Canada export</a> includes older programmes and a different edition of Horizon Europe. CoolCode keeps one record per project with a Canadian country code. Missing dates and funding are shown as unknown. Some projects occur in both collections. Do not add their totals.</p>
+    <p id="eu-wide" hidden>The <a href="https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA">CORDIS Canada search</a> opens the current results on the European Commission’s website. CoolCode shows a saved copy of projects with at least one partner coded CA. Missing dates and funding are shown as unknown.</p>
     <p>Search runs locally. Opening a project link takes you to CORDIS for objectives and funding details. <a href="https://cordis.europa.eu/about/legal/en">CORDIS reuse terms</a>.</p>
   </section>
 </section>

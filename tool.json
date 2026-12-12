@@ -1,7 +1,7 @@
 {
   "id": "researchgrants",
   "title": "Research Grants",
-  "description": "Trace Canadian research payments by researcher and university. Search EU projects by topic or country and compare funding across two project teams.",
+  "description": "Trace Canadian research payments by researcher and university. Explore EU projects by topic, compare funding and find which countries work together.",
   "category": "disclosures",
   "icon": "file-check-2",
   "tags": [
@@ -26,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR, plus EU project records from CORDIS."
+    "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR. CoolCode checks CORDIS Horizon Europe monthly. The separate Canadian collaboration list changes when a new file is imported."
   },
   "result_directory": {
     "path": "results/",

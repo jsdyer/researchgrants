@@ -48,3 +48,25 @@ export function byYear(projects) {
   }
   return [...totals.values()].sort((a,b)=>a.year.localeCompare(b.year));
 }
+
+// A country counts once per project even when several universities take part.
+// Keep the anchor fixed while visitors switch partners in the chart.
+export function byCountry(projects, anchor = '') {
+  const counts = new Map();
+  for (const project of projects) {
+    const onTeam = new Set(project.team.flatMap(({org}) => org.codes));
+    if (anchor && !onTeam.has(anchor)) continue;
+    onTeam.delete(anchor);
+    for (const code of onTeam) counts.set(code,(counts.get(code) || 0)+1);
+  }
+  return Array.from(counts,([code,count])=>({code,count}))
+    .sort((a,b)=>b.count-a.count || countryName(a.code).localeCompare(countryName(b.code),'en'));
+}
+
+export function programmes(projects) {
+  const counts = new Map();
+  for (const p of projects) {
+    if (p.programme) counts.set(p.programme,(counts.get(p.programme) || 0)+1);
+  }
+  return [...counts].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+}
