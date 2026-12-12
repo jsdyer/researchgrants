@@ -1,7 +1,7 @@
 {
   "id": "researchgrants",
   "name": "Research Grants",
-  "searchTitle": "Canadian research grants by agency, institution and fiscal year",
+  "searchTitle": "Canadian research grants and Horizon Europe projects",
   "description": "Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files.",
   "sources": [
     [

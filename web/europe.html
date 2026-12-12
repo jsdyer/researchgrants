@@ -1,0 +1,40 @@
+<section id="europe" hidden aria-label="EU research projects">
+  <label class="order" id="eu-scope-label">Collection
+    <select id="eu-scope" disabled>
+      <option value="projects">Horizon Europe · all countries</option>
+      <option value="canada">Canada · across EU programmes</option>
+    </select>
+  </label>
+  <form id="eu-search" role="search" aria-label="EU research projects">
+    <label>Topic, institution or project ID<input id="eu-query" type="search" maxlength="120" placeholder="e.g. ocean, McGill or 101069359"></label>
+    <label>Country on the team<select id="eu-country"><option value="">All countries</option></select></label>
+    <div class="buttons"><button id="eu-submit" disabled>Search</button><button class="secondary" type="button" id="eu-clear">Clear</button></div>
+  </form>
+  <div class="actions"><button class="secondary" type="button" id="eu-canada" disabled>Canadian partners</button><small id="eu-edition"></small></div>
+  <p id="eu-caution" class="starter" hidden></p>
+  <p id="eu-status" role="status" tabindex="-1">Loading EU research projects…</p>
+  <div id="eu-ready" hidden>
+    <details class="guide" id="eu-chart">
+      <summary>Compare by project start year</summary>
+      <p>Each bar counts distinct projects matching the search and country. Select a year to see those projects. Future starts are planned. <a href="#eu-source">Check the data</a></p>
+      <div id="eu-years"></div>
+    </details>
+    <div id="eu-controls">
+      <label class="order">Start year<select id="eu-year"><option value="">All years</option></select></label>
+      <label class="order">Order<select id="eu-sort"><option value="latest">Latest start</option><option value="funding">Highest EU contribution</option><option value="earliest">Earliest start</option></select></label>
+    </div>
+    <p class="edition">Euro amounts are maximum EU contributions for whole projects. They do not show payments to individual partners.</p>
+    <section id="eu-comparison" hidden aria-live="polite" tabindex="-1">
+      <h2>Compare projects</h2><div id="eu-picks"></div>
+    </section>
+    <ul id="eu-list" class="results"></ul>
+    <nav aria-label="EU research projects results"><button id="eu-prev">Previous</button><button id="eu-next">Next</button></nav>
+  </div>
+  <section id="eu-source">
+    <h2>Sources and coverage</h2>
+    <p id="eu-bulk">European Commission, <a href="https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip">CORDIS Horizon Europe release (CSV ZIP)</a>.</p>
+    <p>CoolCode joins project IDs in project.csv, organization.csv and euroSciVoc.csv. Each project counts once, including when several partners are in the same country. The chart groups by startDate, and funding uses ecMaxContribution.</p>
+    <p id="eu-wide" hidden>The separate <a href="https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA">CORDIS Canada export</a> includes older programmes and a different edition of Horizon Europe. CoolCode keeps one record per project with a Canadian country code. Missing dates and funding are shown as unknown. Some projects occur in both collections. Do not add their totals.</p>
+    <p>Search runs locally. Opening a project link takes you to CORDIS for objectives and funding details. <a href="https://cordis.europa.eu/about/legal/en">CORDIS reuse terms</a>.</p>
+  </section>
+</section>

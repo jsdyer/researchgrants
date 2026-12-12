@@ -97,7 +97,7 @@ def build(root=ROOT):
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'MARK':prefix+'grants.svg','CSS':prefix+'style.css?v=folio','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'MARK':prefix+'grants.svg','CSS':prefix+'style.css?v=horizon','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             graph={'@context':'https://schema.org','@type':'WebPage','url':base+route,
@@ -146,10 +146,11 @@ def build(root=ROOT):
     render('results/',c['directoryTitle'],c['description'],directory)
     body=(web/'search.html').read_text().replace('{{PROJECTS}}',project_links).replace('{{FINDS}}',unusual_projects(allrows))
     for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
+    body=body.replace('<!-- europe -->', (web/'europe.html').read_text())
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
     render('',c['searchTitle'],c['description'],body)
-    for name in ['page.html','search.html']:(dist/name).unlink()
+    for name in ['page.html','search.html','europe.html']:(dist/name).unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

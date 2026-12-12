@@ -1,10 +1,11 @@
 # Research Grants
 
-Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
+Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files. Search Horizon Europe projects and Canadian participation in EU research programmes. [Open Research Grants](https://coolcode.ca/researchgrants/) · [Saved results](https://coolcode.ca/researchgrants/results/)
 
 <!-- coolcode:guide -->
 Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000.
 For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people.
+In [Horizon Europe](https://coolcode.ca/researchgrants/?view=europe), try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. [Canada across EU programmes](https://coolcode.ca/researchgrants/?view=europe&eu=canada) also covers older work. Choose a second country to find collaborators. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -25,6 +26,12 @@ Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result 
 
 The refresh reads each complete annual payment source once. SSHRC uses the payment row’s fiscal year and excludes earlier-year batch records carried in a newer file. SSHRC split payments sharing a file number and CIHR changes of administering institution are retained. The CIHR import reads only the grant and award rows and joins the paid institution code to one location. It excludes partner and investigator tables, cumulative quarterly files and lifetime award totals. Saved summaries group fiscal dollars by agency and fiscal period.
 
+## EU research projects
+
+The European Commission’s [Horizon Europe release (CSV ZIP)](https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip) provides the all-country collection. The separate [Canadian team selection](https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA) is a dated CORDIS archive across EU programmes. Both display the project.csv ZIP member date. The first also shows when the download was checked (UTC). Never add these collections together. Their dates and coverage differ, and both include Horizon Europe.
+
+The index joins project.csv id to organization.csv projectID and euroSciVoc.csv projectID. Each original project appears once per collection. The country selector matches any coded team member, including coordinators, associated partners and third parties. In the December 12, 2026 export, 1,264 of 1,265 project IDs had an organization coded CA. One result with no CA code was omitted. The chart counts distinct matches by startDate. Select a bar to inspect the rows. Start dates can be future plans. Unknown values stay separate. Funding is ecMaxContribution, in nominal euros for the whole project. No individual award, disbursement or partner share can be inferred. European searches and comparisons run in this tab. The address bar identifies the selected collection and can retain earlier Canadian search terms. Only choosing an external link takes the visitor to CORDIS. Credit to the European Commission, CORDIS. CoolCode selected, reformatted and joined the records. [Reuse terms](https://cordis.europa.eu/about/legal/en).
+
 ## Expand or customize
 
 To add another project to the Dalhousie comparison, append a unique `slug`, `name`, `topic`, NSERC `file`, original short `summary` and `records` mapping to `projects` in `web/config.json`. Check each fiscal year against the NSERC detail page before adding its numeric page ID. Run `python3 scripts/check_award_links.py` to verify all mapped IDs against the live records, or add `--saved DIRECTORY` for copies named `NUMBER.html`. Check the descriptions and team notes by hand. For years without a reviewed ID the builder generates a labelled agency search. Keep the comparison introduction and any editorial connections current. Register the new path in `tool.json` and the hub after deployment. The builder regenerates the chart totals, sitemap and small cross-location file index from the checked-in edition. It makes no live requests.
@@ -38,12 +45,15 @@ Use Python 3.12 and Node 22 or later. Run from the repository root.
 ```sh
 python3 -m pip install -r scripts/refresh-requirements.txt
 python3 scripts/refresh.py
+python3 scripts/cordis.py
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `41 9 4 * *` UTC. A failed fetch or validation stops publication. No API key is required.
+Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `41 9 4 * *` UTC. A failed fetch or validation stops publication. The ordinary monthly refresh uses public sources and requires no API key.
 
-To check the number of Canada-linked projects across programmes, manually run the Pages workflow with `cordis_count` selected on main. This separate action uses the repository secret `CORDIS_API_KEY` for the [CORDIS Data Extraction Tool](https://cordis.europa.eu/about/dataextractions-api). It requests one non-archived XML export of projects with a Canadian participant when the queue is empty. CORDIS can send an automatic completion email. The collector reuses a matching task, skips a same-day repeat after success and never cancels or deletes tasks. Only the public query, check date and verified completed count are retained. No API responses, download URLs, task IDs or credentials belong in the published capture.
+Use `python3 scripts/cordis.py --file PATH` for a local copy of the official Horizon Europe ZIP. To refresh the separate Canada archive after obtaining an updated export of `contenttype=project AND relatedRegion/region/euCode=CA` from CORDIS, run `python3 scripts/cordis.py --canada PATH`. Review the dates, counts and coverage, then run the tests and build above. Commit only the public index under `web/cordis/`. Keep the original ZIP outside the repository. The archive is not part of the recurring refresh.
+
+To check existing exports only, run the Pages workflow on main with `cordis_check` selected. It uses `CORDIS_API_KEY` from GitHub Actions to call [CORDIS DET](https://cordis.europa.eu/about/dataextractions-api) listExtractions and compare a matching completed export count when available. It never creates, cancels or deletes a job. No export submissions run on searches, pushes or schedules. Credentials, response URLs and task IDs stay out of the public index.

@@ -7,8 +7,8 @@ on:
     - cron: '41 9 4 * *'
   workflow_dispatch:
     inputs:
-      cordis_count:
-        description: Request one Canada-linked CORDIS export (can trigger a provider notification)
+      cordis_check:
+        description: Check CORDIS access and compare existing export count only (read-only)
         type: boolean
         default: false
 concurrency:
@@ -36,12 +36,13 @@ jobs:
         with:
           node-version: '24'
       - name: Refresh official source records
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.cordis_count)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.cordis_check)
         run: |
           python3 -m pip install -r scripts/refresh-requirements.txt
           python3 scripts/refresh.py
+          python3 scripts/cordis.py
       - name: Check Canada-linked projects across CORDIS
-        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.cordis_count
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.cordis_check
         env:
           CORDIS_API_KEY: ${{ secrets.CORDIS_API_KEY }}
         run: python3 scripts/cordis_api.py
@@ -91,8 +92,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add web/data
-          if test -f web/cordis/canada.json; then git add web/cordis/canada.json; fi
+          git add web/data web/cordis
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh official source records'
             if ! git push origin HEAD:main; then

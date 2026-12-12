@@ -55,3 +55,26 @@ summary{cursor:pointer}
 @media(max-width:31rem) {
   .finds a { border-top:1px solid var(--line); border-left:3px solid #743551; padding:.5rem .65rem; }
 }
+[hidden]{display:none!important}
+.grant-tabs{display:flex;gap:0;margin:0 0 1rem;border-bottom:1px solid var(--line)}
+.grant-tabs a{padding:.55rem .85rem;text-decoration:none;font-weight:650;border-bottom:3px solid transparent}
+.grant-tabs a[aria-current]{background:#f1e5cd;border-color:#743551;color:var(--ink)}
+.grant-tabs a:hover{text-decoration:underline}
+#eu-controls,#eu-picks{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:space-between}
+#eu-picks article{flex:1 1 min(20rem,100%);min-width:0;overflow-wrap:anywhere;background:#f4ecda;padding:1rem}
+#eu-picks p{margin:.25rem 0}
+#europe .year{width:100%;background:transparent;color:var(--ink);border:none;text-align:left}
+#europe .year[aria-pressed=true],#europe .year:hover{background:#f4ecda}
+#europe .year .bar{height:.75rem}
+#europe .results details div{max-height:18rem;overflow:auto}
+#europe .results li{overflow-wrap:anywhere}
+#europe .actions{gap:.5rem}
+#europe .actions button{min-height:2.4rem}
+#europe .actions small{flex:1 1 18rem}
+@media(max-width:420px){.grant-tabs a{flex:1;text-align:center;font-size:.91rem;padding:.65rem .25rem}}
+
+#eu-scope-label{margin:.55rem 0 .85rem}
+#europe .year{grid-template-columns:4.7rem minmax(1rem,1fr) 8.5rem;padding:.35rem 0}
+#europe .year strong{text-align:right}
+#eu-caution{font-size:.94rem;padding:.65rem .9rem}
+@media(max-width:420px){#eu-scope-label select{width:100%;font-size:.94rem}#europe .year{grid-template-columns:4.2rem minmax(.5rem,1fr) 7.25rem}}
