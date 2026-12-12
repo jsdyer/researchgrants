@@ -102,9 +102,12 @@ try:
         expect(page.locator('#eu-list')).to_contain_text('SolDAC')
         page.locator('#eu-clear').click()
         page.locator('#eu-scope').select_option('canada')
-        expect(page.locator('#eu-edition')).to_contain_text('until we import a newer Canadian file')
+        expect(page.locator('#eu-edition')).to_contain_text('CORDIS programme files monthly. Last checked')
         page.locator('#eu-coverage summary').click()
         expect(page.locator('#eu-caution')).to_contain_text('Horizon Europe projects')
+        expect(page.locator('#eu-releases a').first).to_have_attribute('href','https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip')
+        assert page.locator('#eu-releases a').count() >= 9
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#eu-coverage summary').click()
         page.locator('#eu-programme').select_option('H2020')
         expect(page.locator('#eu-list li').first).to_contain_text('Horizon 2020')

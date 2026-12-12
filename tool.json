@@ -26,7 +26,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR. CoolCode checks CORDIS Horizon Europe monthly. The separate Canadian collaboration list changes when a new file is imported."
+    "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR. Monthly CORDIS checks cover Horizon Europe worldwide and Canadian partners across EU programmes.",
+    "cadence": "Monthly"
   },
   "result_directory": {
     "path": "results/",

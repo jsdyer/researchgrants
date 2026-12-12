@@ -36,15 +36,15 @@ def main():
     key = os.environ.get('CORDIS_API_KEY', '').strip()
     if not key:
         sys.exit('Missing CORDIS_API_KEY')
-    expected = json.loads(DATA.read_text())['exported']
+    expected = json.loads(DATA.read_text())['baseline']['exported']
     # Only list jobs. Creating an extraction can trigger email even on a failed API response.
     with build_opener(DirectOnly()).open(LIST + '?' + urlencode(dict(key=key)), timeout=40) as res:
         outcome = verify(json.loads(res.read(1000000)), expected)
     print('CORDIS authenticated. Read-only check.')
     if outcome == 'different':
-        sys.exit('A newer export differs from the archived project count. Review before replacing.')
+        sys.exit('This extraction differs from the original export count. Monthly files are separate.')
     if outcome == 'match':
-        print('The available export count agrees with the archived Canada selection.')
+        print('The available export count agrees with the original Canada export.')
     else:
         print('No comparable completed count available. Archived selection unchanged.')
 

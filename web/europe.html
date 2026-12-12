@@ -12,9 +12,10 @@
   </div>
   <p id="eu-edition" class="edition"></p>
   <details class="guide" id="eu-coverage">
-    <summary>Why do the Canadian counts differ?</summary>
-    <p>The monthly list covers one programme, Horizon Europe, worldwide. The Canadian file includes projects from other programmes too. Horizon Europe counts can also differ if one file is newer. Many of the same projects appear in both lists. Don’t add their totals.</p>
+    <summary>Which programmes and dates are included?</summary>
+    <p>The worldwide view covers Horizon Europe. The Canadian view includes other programmes and can also include more recent Horizon Europe projects. Many projects appear in both views. Don’t add the totals.</p>
     <p id="eu-caution" hidden></p>
+    <ul id="eu-releases" hidden></ul>
   </details>
   <form id="eu-search" role="search" aria-label="EU research projects">
     <label>Topic, institution or project ID<input id="eu-query" type="search" maxlength="120" placeholder="e.g. ocean, McGill or 101069359"></label>
@@ -51,7 +52,7 @@
     <h2>Sources and coverage</h2>
     <p id="eu-bulk">European Commission, <a href="https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip">CORDIS Horizon Europe release (CSV ZIP)</a>.</p>
     <p>CoolCode joins project IDs in project.csv, organization.csv and euroSciVoc.csv. Each project counts once, including when several partners are in the same country. The chart groups by startDate, and funding uses ecMaxContribution.</p>
-    <p id="eu-wide" hidden>The <a href="https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA">CORDIS Canada search</a> opens the current results on the European Commission’s website. CoolCode shows a saved copy of projects with at least one partner coded CA. Missing dates and funding are shown as unknown.</p>
+    <p id="eu-wide" hidden>The <a href="https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA">CORDIS Canada search</a> opens the current results on the European Commission’s website. Each month CoolCode checks the published programme files for projects with at least one partner coded CA. The file dates appear under “Which programmes and dates are included?” above. Missing dates and funding are shown as unknown.</p>
     <p>Search runs locally. Opening a project link takes you to CORDIS for objectives and funding details. <a href="https://cordis.europa.eu/about/legal/en">CORDIS reuse terms</a>.</p>
   </section>
 </section>

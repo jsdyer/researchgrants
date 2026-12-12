@@ -68,7 +68,8 @@ async function start() {
     get('ready').hidden = true;
     get('edition').textContent = '';
     scope.disabled = get('submit').disabled = get('canada').disabled = true;
-    get('caution').hidden = get('wide').hidden = !archive;
+    get('caution').hidden = get('wide').hidden = get('releases').hidden = !archive;
+    get('releases').replaceChildren();
     get('bulk').hidden = get('shortcuts').hidden = archive;
     get('programme-label').hidden = !archive;
     get('partner-label').hidden = true;
@@ -102,12 +103,24 @@ async function start() {
           get('programme').add(new Option(programme(code)+' ('+format(count)+')', code));
         }
         const horizon = breakdown.get('HORIZON') || 0;
-        get('edition').textContent = format(projects.length)+' projects with Canadian teams · CORDIS file from '+dateLabel(stamp.edition)+
-          '. This list stays the same until we import a newer Canadian file.';
-        const skipped = stamp.exported - stamp.canada;
-        get('caution').textContent = 'This file includes '+format(horizon)+' Horizon Europe projects and '+
-          format(projects.length-horizon)+' from other programmes.'+(skipped ?
-          ' We excluded '+format(skipped)+' of '+format(stamp.exported)+' records with no Canadian country code.' : '');
+        const entries = Object.entries(stamp.releases);
+        get('edition').textContent = format(projects.length)+' projects with Canadian teams · We check '+
+          entries.length+' CORDIS programme files monthly. Last checked '+dateLabel(stamp.checked)+'.';
+        const extras = stamp.additional.length;
+        get('caution').textContent = 'This view includes '+format(horizon)+' Horizon Europe projects and '+
+          format(projects.length-horizon)+' from other programmes. '+
+          (extras ? format(extras)+' projects come from a separate CORDIS search on '+dateLabel(stamp.baseline.edition)+
+            ' and are missing from these releases. ' : '')+
+          'For projects in both sources we keep the newer details. Each link downloads a programme file (ZIP).';
+        for (const [code,release] of entries) {
+          const item = node('li');
+          const link = node('a',programme(code));
+          link.href = release.url;
+          link.referrerPolicy = 'no-referrer';
+          item.append(link, ' · '+dateLabel(release.edition)+' · '+
+            format(release.canada)+(release.canada === 1 ? ' Canadian project' : ' Canadian projects'));
+          get('releases').append(item);
+        }
       } else {
         get('edition').textContent = format(projects.length)+' projects · '+format(stamp.canada)+' with Canadian partners · '+
           'CORDIS file from '+dateLabel(stamp.edition)+'. We check monthly for updates. Last checked '+dateLabel(stamp.checked)+'.';
