@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import time
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, build_opener
 
 QUERY = 'contenttype=project AND relatedRegion/region/euCode=CA'
@@ -25,13 +25,19 @@ class Unavailable(Exception):
 
 def request(endpoint, **params):
     try:
-        query = urlencode(dict(params, key=os.environ['CORDIS_API_KEY'].strip()))
+        query = urlencode(dict(params, key=os.environ['CORDIS_API_KEY'].strip()), quote_via=quote)
         with build_opener(DirectOnly()).open(BASE + endpoint + '?' + query, timeout=40) as res:
             body = json.loads(res.read(1000000))
     except HTTPError as exc:
         raise Unavailable(f'{endpoint} HTTP {exc.code}') from None
     if body.get('status') is not True:
-        raise Unavailable(f'{endpoint} rejected request')
+        # Categorise the response without printing any part of it.
+        message = str(body.get('payload', {}).get('error', '')).lower()
+        labels = ('parameter', 'syntax', 'invalid query', 'format', 'key', 'limit',
+                  'no result', 'no record', 'too many', 'maximum', 'permission',
+                  'available', 'progress', 'search', 'query', 'internal', 'error')
+        label = next((word for word in labels if word in message), 'unknown')
+        raise Unavailable(f'{endpoint} rejected request ({label})')
     return body['payload']
 
 
@@ -46,7 +52,7 @@ def capture(call=request, sleep=time.sleep):
     elif jobs:
         raise Unavailable('Account queue occupied. No new export requested')
     else:
-        task = call('getExtraction', query=QUERY, outputFormat='csv', archived='false')['taskID']
+        task = call('getExtraction', query=QUERY, outputFormat='xml')['taskID']
         print('One Canada-linked export requested', flush=True)
     if not str(task).isdigit():
         raise Unavailable('Missing export identifier')
