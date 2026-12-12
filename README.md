@@ -5,7 +5,7 @@ Trace Canadian research funding by project, researcher and university. Compare f
 <!-- coolcode:guide -->
 Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000.
 For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people.
-In [Horizon Europe](https://coolcode.ca/researchgrants/?view=europe), try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. [Canada across EU programmes](https://coolcode.ca/researchgrants/?view=europe&eu=canada) also covers older work. Choose a second country to find collaborators. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments.
+Under EU research projects, select Horizon Europe, try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. Choose Canada across EU programmes for older projects. Choose a second country to find collaborators. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -27,6 +27,8 @@ Official fiscal payment records published by NSERC, SSHRC and CIHR. Each result 
 The refresh reads each complete annual payment source once. SSHRC uses the payment row’s fiscal year and excludes earlier-year batch records carried in a newer file. SSHRC split payments sharing a file number and CIHR changes of administering institution are retained. The CIHR import reads only the grant and award rows and joins the paid institution code to one location. It excludes partner and investigator tables, cumulative quarterly files and lifetime award totals. Saved summaries group fiscal dollars by agency and fiscal period.
 
 ## EU research projects
+
+[Horizon Europe](https://coolcode.ca/researchgrants/?view=europe) · [Canada across EU programmes](https://coolcode.ca/researchgrants/?view=europe&eu=canada)
 
 The European Commission’s [Horizon Europe release (CSV ZIP)](https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip) provides the all-country collection. The separate [Canadian team selection](https://cordis.europa.eu/search?q=contenttype%3Dproject%20AND%20relatedRegion%2Fregion%2FeuCode%3DCA) is a dated CORDIS archive across EU programmes. Both display the project.csv ZIP member date. The first also shows when the download was checked (UTC). Never add these collections together. Their dates and coverage differ, and both include Horizon Europe.
 
