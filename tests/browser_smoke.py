@@ -20,6 +20,12 @@ try:
         home=page.url
         examples=page.locator('.finds a')
         assert examples.count()==3
+        # The illustrated plate follows the award in this edition.
+        expect(page.locator('#plate')).to_have_attribute('href',examples.nth(1).evaluate('a=>a.href'))
+        expect(page.locator('#jump')).to_contain_text(page.locator('#status').inner_text().split()[0])
+        page.locator('#plate').click()
+        expect(page.locator('#rows li').first).to_contain_text('573640-2022')
+        page.goto(home)
         for i in range(examples.count()):
             examples.nth(i).click()
             expect(page.locator('#rows details[open] .year').first).to_be_visible(timeout=20000)
@@ -29,6 +35,7 @@ try:
         page.locator('#query').fill('zzzz-nonexistent-example')
         page.get_by_role('button',name='Search',exact=True).click()
         expect(page.locator('#status')).to_contain_text('No matches')
+        expect(page.locator('#jump')).to_contain_text('No matches')
         page.get_by_role('button',name='Clear',exact=True).click()
         expect(page.locator('#rows li').first).to_be_visible()
         page.locator('#order').select_option('amount')
@@ -165,6 +172,9 @@ try:
         page.goto(base+'/results/dalhousie-engineering/')
         expect(page.locator('.year a')).to_have_count(14)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.goto(base+'/results/nova-scotia-cihr-health-research-funding/')
+        expect(page.locator('.scroll tbody tr').first.locator('td')).to_have_count(7)
+        assert page.locator('.scroll').evaluate('el=>el.scrollWidth<=el.clientWidth')
         assert not errors,errors
         browser.close()
 finally:server.shutdown()

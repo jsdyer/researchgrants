@@ -1,18 +1,79 @@
-<div class="cover"><img width="88" height="88" alt="" src="./grants.svg"><div><h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
-</div></div>
+<div class="cover">
+  <div class="masthead">
+    <h1>{{HEADING}}</h1>
+    <p class="intro">Trace Canadian research funding by project, researcher or university. Compare payments across fiscal years.</p>
+  </div>
+  <a id="plate">
+    <svg viewBox="0 0 450 144" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <path d="M0 0V4" stroke="currentColor" stroke-width="1.45"/>
+        </pattern>
+        <pattern id="glints" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+          <path d="M0 0V5" stroke="var(--paper)" stroke-width="1.7"/>
+        </pattern>
+        <pattern id="water" width="51" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 0H34 M39 0h7 M11 4h34 M50 4h1 M0 4h5" stroke="currentColor" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+      <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="279" cy="71" r="65" fill="#f1b64d" stroke="none"/>
+        <path d="M201 71a78 78 0 0 1 156 0" stroke-dasharray="1 6"/>
+        <path d="M233 22h81m-86 5h52m-31 5h54m-94 18h35m42-14h47m-28 6h46m-39 5h30" stroke="var(--paper)"/>
+        <path d="M40 107H417 M19 107H31 M426 107H448" stroke-width="1.6"/>
+        <path d="M72 109H396L321 130H156Z" fill="url(#water)" stroke="none"/>
+        <path d="M25 80a42 42 0 0 1 6-54m4 48a31 31 0 0 1 3-39m5 33a20 20 0 0 1 2-25M26 88A56 56 0 0 1 25 16" stroke-width="1.6"/>
+        <path d="M51 58c5-9 32-13 73-17 15-2 39 2 57 5 37 4 62 14 81 20 13 4 17-4 27-1-3 2-6 6-3 7 39 15 65 10 85-17 6-8 6-16 9-21 1-4-3-10-2-16 0-6 1-12 4-15 7 2 18 11 17 24 7-4 24-4 32-11-2 14-14 23-30 25-12 2-14 4-20 15-16 33-57 42-85 47-20 5-32 12-51 9l11-7c-70 11-131-3-173-22-20-9-33-16-32-25Z" fill="currentColor" stroke-width="2"/>
+        <path d="M51 58c8-8 38-11 74-13 29-1 68 8 95 14-55-4-82-6-109 0-14-4-32-5-60-1Z" fill="url(#glints)" stroke="none"/>
+        <path d="M59 60c32-3 58 5 76 14 25 13 61 14 105 17 41 3 87 0 117-10-32 17-71 18-112 23-49 6-108-4-144-17-23-8-38-16-42-27Z" fill="var(--paper)" stroke="none"/>
+        <path d="M63 64q42 0 68 12t84 17m-149-25q32 0 63 11t83 17m-140-24q21-1 53 10t75 16M81 77q18-1 37 6t46 12m45 1c42-1 93 4 139-13m-111 16q51-1 78-7" stroke-width="1.2"/>
+        <path d="M161 82c21 5 47 29 81 52-26 6-52-5-62-16-9-10-13-21-25-28" fill="currentColor" stroke-width="2"/>
+        <path d="M163 85q32 28 70 47-23 4-47-16l-14-18Z" fill="url(#glints)" stroke="none"/>
+        <path d="M163 86q23 25 69 45m-175-74q30-2 46 3m-31-9q62-17 130 2m-42 8q24-2 52 4m-13 4q49 0 116 17m-63-16q37 8 60 13m-33-8q24 10 48 10m-132-6q85-4 110 9m53-7q22-7 32-29m12-13q7 1 25-7m-17 0q3-10-9-23" stroke="var(--paper)" stroke-width="1.1"/>
+        <g fill="var(--paper)" stroke="none">
+          <circle cx="132" cy="65" r="3.2"/><circle cx="103" cy="54" r="1.4"/>
+          <circle cx="96" cy="52" r="1.2"/><circle cx="89" cy="55" r="1"/>
+          <circle cx="81" cy="53" r="1.3"/><circle cx="146" cy="65" r="1.1"/>
+          <circle cx="72" cy="56" r="1"/><circle cx="163" cy="67" r="1.2"/>
+        </g>
+        <circle cx="132" cy="65" r="1.4" fill="currentColor"/>
+        <path d="M104 30q29-24 51 4m-39-25q31 2 41 25m4 0q5-21 31-20m-27 21q12-17 29-11" stroke-width="1.6"/>
+        <path d="M49 87l-9 5h20m23-4-9 6h24m281-6-8 5h20m-1-12 18 12h-12m-25 7h43M71 100h54" stroke-width="1.3"/>
+        <path d="M33 115h36v10H33zm316 11h47v4h-47z" fill="url(#etch)" stroke="none"/>
+      </g>
+    </svg>
+    <span hidden>Whale songs on seismic instruments <b aria-hidden="true">→</b></span>
+  </a>
+</div>
 <nav class="grant-tabs" aria-label="Research funding">
   <a id="canada-tab" href="./" aria-current="page">Canadian grants</a>
   <a id="europe-tab" href="?view=europe">EU research projects</a>
 </nav>
-<div id="canada"><form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><label>Funding agency<select id="agency"><option value="">All agencies</option><option>NSERC</option><option>SSHRC</option><option>CIHR</option></select></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
-<p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
-{{FINDS}}
-<section class="starter"><strong>Follow a grant</strong> · <a href="results/dalhousie-engineering/">Compare four Dalhousie engineering projects</a>
-{{PROJECTS}}<a href="#examples">Other universities, SSHRC and CIHR examples</a></section>
-<h2 id="matches">Matching fiscal records</h2>
+<div id="canada">
+<section class="finder" aria-label="Search Canadian grants">
+<form id="form" role="search">
+  <label class="search-line">Project, researcher or keyword<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label>
+  <label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Funding agency<select id="agency"><option value="">All agencies</option><option>NSERC</option><option>SSHRC</option><option>CIHR</option></select></label><!-- extra-control --><!-- distance-control -->
+  <div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<p class="edition"><strong>{{TOTAL}} fiscal records.</strong> {{SNAP}}.</p>
+  <a href="#matches" id="jump" hidden>View matches ↓</a><noscript>Use the saved results below to read records with JavaScript off.</noscript>
+</section>
+<section class="matching" aria-labelledby="matches">
+<h2 id="matches" tabindex="-1">Matching fiscal records</h2>
 <details class="guide"><summary>Reading payments and agency records</summary><p>Select a title to follow the project or a recipient to find the same name in this location. Different people can share a name. Open <strong>Funding by year</strong> to see how the amounts changed. These are research funds. They do not tell you a professor’s salary.</p>
 <p class="edition">NSERC links open a reviewed record or search its database by file or title. Select a title there for the award summary and team details where published. SSHRC and CIHR links download the official annual file. Only opening an agency link contacts that provider.</p></details>
 <label class="order">Order matching records<select id="order"><option value="">Original order</option><option value="amount">Highest fiscal amount</option><option value="latest">Newest fiscal year</option><option value="earliest">Oldest fiscal year</option></select></label><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2 id="examples">Saved results</h2>{{RESULTS}}</div>
+<h2 id="examples">Saved results</h2>{{RESULTS}}
+</section>
+</div>
 <!-- europe -->
-<script type="module" src="./views.mjs"></script>
+<aside class="binding" aria-label="Explore the collection">
+  <div class="trust"><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p></div>
+  <div id="readings">
+{{FINDS}}
+<section class="starter"><strong>Follow a grant</strong> · <a href="results/dalhousie-engineering/">Compare four Dalhousie engineering projects</a>
+{{PROJECTS}}<a href="#examples">Other universities, SSHRC and CIHR examples</a></section>
+
+  </div>
+</aside>
+<script type="module" src="./views.mjs?v=whale"></script>

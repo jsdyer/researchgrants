@@ -10,13 +10,6 @@
     <select id="eu-programme"><option value="">All programmes</option></select>
   </label>
   </div>
-  <p id="eu-edition" class="edition"></p>
-  <details class="guide" id="eu-coverage">
-    <summary>Which programmes and dates are included?</summary>
-    <p>The worldwide view covers Horizon Europe. The Canadian view includes other programmes and can also include more recent Horizon Europe projects. Many projects appear in both views. Don’t add the totals.</p>
-    <p id="eu-caution" hidden></p>
-    <ul id="eu-releases" hidden></ul>
-  </details>
   <form id="eu-search" role="search" aria-label="EU research projects">
     <label>Topic, institution or project ID<input id="eu-query" type="search" maxlength="120" placeholder="e.g. ocean, McGill or 101069359"></label>
     <label><span id="eu-country-name">Country on the team</span><select id="eu-country"><option value="">All countries</option></select></label>
@@ -24,6 +17,13 @@
     <div class="buttons"><button id="eu-submit" disabled>Search</button><button class="secondary" type="button" id="eu-clear">Clear</button></div>
   </form>
   <div class="actions" id="eu-shortcuts"><button class="secondary" type="button" id="eu-canada" disabled>Canadian partners</button></div>
+  <p id="eu-edition" class="edition"></p>
+  <details class="guide" id="eu-coverage">
+    <summary>Which programmes and dates are included?</summary>
+    <p>The worldwide view covers Horizon Europe. The Canadian view includes other programmes and can also include more recent Horizon Europe projects. Many projects appear in both views. Don’t add the totals.</p>
+    <p id="eu-caution" hidden></p>
+    <ul id="eu-releases" hidden></ul>
+  </details>
   <p id="eu-status" role="status" tabindex="-1">Loading EU research projects…</p>
   <div id="eu-ready" hidden>
     <details class="guide" id="eu-collaboration">

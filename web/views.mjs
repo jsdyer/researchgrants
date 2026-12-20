@@ -2,6 +2,12 @@ const get = id => document.getElementById(id);
 const intro = document.querySelector('.cover .intro');
 const canadianIntro = intro.textContent;
 const links = ['canada','europe'];
+// Only link the cover illustration when the current edition contains the study.
+const study = document.querySelector('.finds a[href*="573640-2022"]');
+if (study) {
+  get('plate').href = study.href;
+  get('plate').querySelector('span').hidden = false;
+}
 function show(name) {
   for (const source of links) {
     get(source).hidden = source !== name;
@@ -13,7 +19,7 @@ function show(name) {
   intro.textContent = name === 'europe'
     ? 'Find EU research projects by topic, team or country. Compare two projects and see which institutions work together.'
     : canadianIntro;
-  const path = name === 'europe' ? './europe.mjs' : './app.mjs?v=folio';
+  const path = name === 'europe' ? './europe.mjs' : './app.mjs?v=whale';
   import(path).catch(() => {
     get(name === 'europe' ? 'eu-status' : 'status').textContent = 'Could not load this search. Reload the page to try again.';
   });

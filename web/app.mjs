@@ -93,6 +93,10 @@ function draw(cfg) {
     output.append(item);
   }
   status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';
+  $('jump').hidden=false;
+  $('jump').textContent = found.length
+    ? 'View '+found.length.toLocaleString('en-CA')+(found.length===1?' match':' matches')+' ↓'
+    : 'No matches. Try fewer filters.';
   $('prev').disabled=page===0; $('next').disabled=(page+1)*take>=found.length;
 }
 async function main() {
@@ -140,7 +144,7 @@ async function main() {
   }
   async function load(selectedFacet='', updateURL=true, selectedExtra='') {
     const seq=++serial;
-    status.textContent='Loading records…'; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
+    status.textContent='Loading records…'; $('jump').hidden=true; output.replaceChildren(); $('prev').disabled=true; $('next').disabled=true;
     try {
       const list=index.groups.filter(g=>!group.value||g.label===group.value);
       const data=await Promise.all(list.map(async g=>{
@@ -161,7 +165,14 @@ async function main() {
   $('extra')?.addEventListener('change',()=>filter(true));
   agency.addEventListener('change',()=>filter(true));
   facet.addEventListener('change',()=>filter(true));
-  $('form').addEventListener('submit',e=>{e.preventDefault();filter(true);});
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    filter(true);
+    if (found.length && $('matches').getBoundingClientRect().top > innerHeight * .62) {
+      $('matches').focus({preventScroll:true});
+      $('matches').scrollIntoView({block:'start'});
+    }
+  });
   $('clear').addEventListener('click',()=>{order.value='';query.value='';facet.value='';agency.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
