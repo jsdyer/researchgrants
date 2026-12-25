@@ -65,3 +65,9 @@ Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3
 The default monthly and manual runs call `python3 scripts/cordis.py` to rebuild both EU collections. No spreadsheet, account export or private URL is needed. The script reads the last checked-in `web/cordis/canada.json` to retain supplemental records from the original search. To replay a download offline, use `python3 scripts/cordis.py --bulk-dir DIRECTORY` with HORIZON.zip, h2020.zip and fp1.zip through fp7.zip. Add new programmes to `SOURCES` with their official file stem and a minimum number of rows. Validate the programme code, counts and source links before publication. Incomplete downloads, older editions and unexpectedly large losses fail the run before publication. Earlier captures remain in Git history.
 
 The optional `cordis_check` manual input uses `CORDIS_API_KEY` with [CORDIS DET](https://cordis.europa.eu/about/dataextractions-api) listExtractions to check account access and compare the original export count. It never starts or cancels an extraction. No scheduled job or visitor search requests an email or uses a signed download link.
+
+## Browser download size
+
+Location files are compressed separately. An ordinary search still opens only the requested location. The all-locations option loads the complete set on demand. The complete public JSON keeps its address and is the fallback when streaming decompression or the smaller copy is unavailable. No new service is needed.
+
+Run `python3 scripts/build.py` to regenerate the browser copies. The build compares gzip sizes and warns if an optimized file exceeds 3,200,000 bytes. This is a project performance target. After building, run `node tests/check-downloads.mjs` to compare every decoded field with the original and exercise fallback responses.

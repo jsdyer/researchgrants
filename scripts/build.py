@@ -154,6 +154,8 @@ def build(root=ROOT):
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    from browser_copy import publish
+    publish(dist)
     (dist/'.nojekyll').touch()
 
 if __name__=='__main__':build()

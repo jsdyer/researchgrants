@@ -1,3 +1,4 @@
+import {readSnapshot} from './compact.mjs';
 import {selectRows, sourceLink, fileNumber, fileKey, groupFiles, yearly, money, official} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
@@ -148,7 +149,7 @@ async function main() {
     try {
       const list=index.groups.filter(g=>!group.value||g.label===group.value);
       const data=await Promise.all(list.map(async g=>{
-        if(!cached.has(g.file)) cached.set(g.file,await fetchJSON('data/'+g.file));
+        if(!cached.has(g.file)) cached.set(g.file,await readSnapshot('data/'+g.file));
         return cached.get(g.file);
       }));
       if(seq!==serial)return;
